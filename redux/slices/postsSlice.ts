@@ -1,17 +1,17 @@
-import { postType } from '@/types/types';
+import { Post } from '@/business/models/Post';
 import { createSlice, PayloadAction  } from '@reduxjs/toolkit'
 
 interface PostsState {
-  value: postType[];
+  value: Post[];
 }
 
-const initialState: postType[] = [];
+const initialState: Post[] = [];
 
 export const postsSlice = createSlice({
   name: "posts",
   initialState,
   reducers: {
-    addPosts: (_state, action: PayloadAction<postType[]>) => {
+    addPosts: (_state, action: PayloadAction<Post[]>) => {
       return action.payload;
     },
   },

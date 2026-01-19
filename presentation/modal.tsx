@@ -2,21 +2,12 @@ import { useSelector, useDispatch } from 'react-redux'
 import { ModalProps, postType } from '@/types/types'
 import { Description, Dialog, DialogPanel, DialogTitle } from '@headlessui/react'
 import { Button } from 'primereact/button';
-import { deletePost } from '@/services/postsService';
 import { addPosts } from '@/redux/slices/postsSlice';
 
 export default function Modal({isOpen, setIsOpen, postId} : ModalProps) {
   
     const dispatch = useDispatch();
     const posts = useSelector((state : {posts : postType[]}) => state.posts);
-
-    async function handleDelete(){
-        const newPostsList = posts.filter(p => p.id != postId);
-
-        if(await deletePost(postId)){
-            dispatch(addPosts(newPostsList));
-        }
-    }
 
     return (
     <>
@@ -28,7 +19,6 @@ export default function Modal({isOpen, setIsOpen, postId} : ModalProps) {
             <p>Are you sure you want to delete it?</p>
             <div className="flex gap-4">
               <Button onClick={() => setIsOpen(false)} severity="info" label='Cancel'/>
-              <Button onClick={handleDelete} severity="danger" icon="pi pi-times" label='Delete'/>
             </div>
           </DialogPanel>
         </div>

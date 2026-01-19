@@ -6,7 +6,6 @@ import { store } from '@/redux/stores/store';
 import { Roboto } from 'next/font/google';
 
 import "./globals.css";
-import { Sidebar } from "@/components/sidebar";
 import 'primereact/resources/themes/saga-blue/theme.css';  
 import 'primereact/resources/primereact.min.css';
 import 'primeicons/primeicons.css';
@@ -25,9 +24,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${roboto.className} antialiased flex flex-col md:flex-row bg-[#1A1A1A]`}
+        className={`${roboto.className} antialiased flex flex-row bg-[#1A1A1A]`}
       >
-        <Sidebar></Sidebar>
         <Provider store={store}>
           {children}
         </Provider>

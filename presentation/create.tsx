@@ -14,7 +14,7 @@ import { AnimatePresence } from "motion/react"
 
 import { GoAlertFill } from "react-icons/go";
 
-import { createPost } from "@/services/postsService";
+import { createPost } from "@/data/PostRepository";
 
 import Button from "./button"
 

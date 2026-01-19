@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { Toast } from "primereact/toast";
+import { Post } from "@/business/models/Post";
 
 export type postType = {
     id:number,
@@ -26,3 +27,9 @@ export type ModalProps = {
   setIsOpen:any,
   postId:number
 }
+
+export type SearchFilterProps = {
+  query:string,
+  setQuery:any,
+  handleSearch:any
+};

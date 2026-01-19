@@ -1,42 +1,39 @@
 'use client';
 
-import Button from "@/components/button";
-import { Card } from "@/components/card";
-import CreatePost from "@/components/create";
-
+import { Card } from "@/presentation/card";
 import { useEffect, useState } from "react";
-import { useSelector, useDispatch } from 'react-redux'
-import { getPosts } from "@/services/postsService";
-import { postType } from "@/types/types";
-import { addPosts } from "@/redux/slices/postsSlice";
+import SearchFilter from "@/presentation/searchFilter";
+import { PostService } from "@/business/services/PostService";
+import { Post } from "@/business/models/Post";
 
 export default function Home() {
-  const posts = useSelector((state : {posts : postType[]}) => state.posts)
-  const [createPost, setCreatePost] = useState(false);
+  const [posts, setPosts] = useState<Post[]>([]);
 
-  const dispatch = useDispatch()
-
+  const service = new PostService();
+  
+  const [query, setQuery] = useState("");
+  
   useEffect(() => {
-    async function getAllPosts(){
-      try {
-        const data = await getPosts();
-        dispatch(addPosts(data));
-        
-      } catch (error) { 
-        console.error("Failed to fetch posts", error);
-      }
+    async function getData(){
+        const data = await service.getPosts();
+        setPosts(data);
     }
 
-    getAllPosts();
-  }, [])
+    getData();
+  }, []);
 
-  function handleCreatePost(){
-    setCreatePost(prev => !prev);
+  async function handleSearch() {
+    const data = await service.searchPosts(query);
+    if(data.length == 0){
+
+    }
+    setPosts(data);
   }
 
+
   return (
-    <div className="flex flex-col min-h-screen justify-center w-full md:w-[80%] py-4 ml-[0%] md:ml-[20%] bg-[#0D0D0D] px-5 mt-[35%] md:mt-[0%]">
-      {createPost ? <CreatePost setCreatePost={setCreatePost}/> : <div onClick={handleCreatePost}><Button variant="primary">Create post</Button></div>}
+    <div className="flex flex-col min-h-screen justify-center w-full md:w-full py-4 ml-[0%] bg-[#0D0D0D] px-5 md:mt-[0%]">
+      <SearchFilter query={query} setQuery={setQuery} handleSearch={handleSearch}></SearchFilter>
       {posts.map(post => {
         return(
           <Card key={post.id} id = {post.id} body = {post.body} title = {post.title}/>
